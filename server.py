@@ -11,18 +11,25 @@ import json
 import asyncio
 import re
 from collections import deque
+from dotenv import load_dotenv
 
 # --- 替换为 OpenAI 库 (用于 DeepSeek) ---
 from openai import OpenAI
 from memos.api.client import MemOSClient
 
+load_dotenv()
 # ================= 配置区 =================
 # ⚠️ 填入你的 DeepSeek API Key
-DEEPSEEK_API_KEY = "" #你自己的 DeepSeek API Key,要自己去申请
-MEMOS_API_KEY = ""   # Memos Key (可选)
-PROXY_PORT = "" # 你的代理端口（没有翻墙就不填）
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY") #你自己的 DeepSeek API Key,要自己去申请
+MEMOS_API_KEY = os.getenv("MEMOS_API_KEY")   # Memos Key (可选)
+PROXY_PORT = os.getenv("PROXY_PORT") # 你的代理端口（没有翻墙就不填）
 DB_FILE = "users.db"
 
+# 3. 检查 Key 是否存在
+if not DEEPSEEK_API_KEY:
+    print("❌ 错误：未找到 API Key,请确保创建了 .env 文件")
+    # 这里不要抛出异常，防止直接闪退看不到报错，或者你可以选择抛出异常
+    
 # 配置网络代理
 if PROXY_PORT:
     os.environ["HTTP_PROXY"] = f"http://127.0.0.1:{PROXY_PORT}"
