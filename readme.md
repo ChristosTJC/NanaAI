@@ -273,9 +273,11 @@ if USER_MSG_COUNTS[uid] % 10 == 0:  # 改成其他数字
 
 ---
 
-## 📜 开源协议
+## 📜 许可范围
 
-本项目仅供学习交流使用，请勿用于商业用途。
+[MITNC-1.0（MIT + NO CLAUDE）](LICENSE-MITNC.txt) 仅适用于 ChristosTJC 独立创作并有权授权的新增代码和文档。不包括 [AInewton](https://github.com/DnepsMas/AInewton) 上游代码、图片或其他第三方内容。
+
+请仅将完整项目用于学习交流。上述许可不授予完整项目的商用权；复用第三方内容需另行核实授权。
 
 **使用的开源库**：
 - FastAPI (MIT)
@@ -291,7 +293,7 @@ if USER_MSG_COUNTS[uid] % 10 == 0:  # 改成其他数字
 - DeepSeek：提供强大的 AI 模型
 - MemOS：记忆云端存储
 - MathLive：数学公式编辑器
-- https://github.com/DnepsMas/AInewton #以上是基于这个开源项目进行的二次开发和优化
+- [DnepsMas/AInewton](https://github.com/DnepsMas/AInewton)：本项目在此基础上二次开发。
 ---
 
 ## 📧 联系方式
